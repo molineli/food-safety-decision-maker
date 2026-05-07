@@ -1,0 +1,89 @@
+rules:
+  - id: leftover_room_temp_over_2h
+    version: "1.0.0"
+    status: active
+    review_status: reviewed
+    scenario: leftover_food
+    priority: 80
+    conditions:
+      all:
+        - field: food_state
+          operator: equals
+          value: cooked
+        - field: storage_condition
+          operator: equals
+          value: room_temperature
+        - field: duration_hours
+          operator: greater_than_or_equal
+          value: 2
+    decision:
+      risk_level: 3
+      risk_label: "不建议食用"
+      decision: "熟食在室温下放置时间较长时，不建议继续食用。"
+      suggestions:
+        - "不要通过闻味道或再次加热来判断是否安全。"
+        - "如无法确认放置时间，按更保守方式处理。"
+    reason:
+      code: room_temp_cooked_food_time_risk
+      message: "熟食在室温环境中长时间放置，微生物增殖风险上升。"
+    evidence:
+      - source_id: evidence_food_storage_general
+        title: "General consumer food storage guidance"
+        source_type: guidance
+        summary: "Cooked and ready-to-eat foods should not be kept at room temperature for extended periods."
+        url: null
+    review:
+      reviewer: initial_rules_author
+      reviewed_at: "2026-05-07"
+      notes: "Initial MVP example rule based on conservative consumer food safety guidance."
+    tests:
+      - name: cooked_food_room_temp_3h
+        input:
+          scenario: leftover_food
+          food_state: cooked
+          storage_condition: room_temperature
+          duration_hours: 3
+        expected:
+          matched: true
+          risk_level: 3
+
+  - id: leftover_missing_storage_condition
+    version: "1.0.0"
+    status: active
+    review_status: reviewed
+    scenario: leftover_food
+    priority: 20
+    conditions:
+      any_missing:
+        - storage_condition
+        - duration_hours
+    decision:
+      risk_level: 2
+      risk_label: "谨慎食用 / 需要补充信息"
+      decision: "当前信息不足，需补充保存条件和放置时间后再判断。"
+      suggestions:
+        - "请补充食物放在室温、冷藏还是冷冻环境。"
+        - "请补充大约放置了多久。"
+    reason:
+      code: missing_leftover_storage_facts
+      message: "剩菜剩饭判断依赖保存条件和放置时间，缺失时不应强行下结论。"
+    evidence:
+      - source_id: evidence_food_storage_general
+        title: "General consumer food storage guidance"
+        source_type: guidance
+        summary: "Food safety decisions depend on storage condition, time, and food state."
+        url: null
+    review:
+      reviewer: initial_rules_author
+      reviewed_at: "2026-05-07"
+      notes: "Initial MVP example rule for follow-up questions."
+    tests:
+      - name: missing_duration
+        input:
+          scenario: leftover_food
+          food_state: cooked
+          storage_condition: room_temperature
+          duration_hours: null
+        expected:
+          matched: true
+          risk_level: 2

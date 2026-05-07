@@ -1,0 +1,55 @@
+rules:
+  - id: high_risk_population_ready_to_eat_abnormal
+    version: "1.0.0"
+    status: active
+    review_status: reviewed
+    scenario: special_population
+    priority: 95
+    conditions:
+      all:
+        - field: target_population
+          operator: in
+          value:
+            - pregnant
+            - child
+            - older_adult
+            - immunocompromised
+        - field: food_category
+          operator: in
+          value:
+            - ready_to_eat_food
+            - dairy_product
+            - aquatic_product
+        - field: uncertainty_or_abnormality
+          operator: equals
+          value: true
+    decision:
+      risk_level: 4
+      risk_label: "立即丢弃 / 不要食用"
+      decision: "高风险人群遇到即食、高风险食品且信息不确定或存在异常时，应采用更保守处理。"
+      suggestions:
+        - "不要继续食用存在异常或来源不明的食品。"
+        - "如已食用且出现明显不适，建议咨询专业人员。"
+    reason:
+      code: high_risk_population_conservative_override
+      message: "孕妇、儿童、老人和免疫力低下人群对食源性风险更敏感。"
+    evidence:
+      - source_id: evidence_high_risk_population
+        title: "High-risk population food safety guidance"
+        source_type: guidance
+        summary: "Certain populations should follow more conservative food safety advice."
+        url: null
+    review:
+      reviewer: initial_rules_author
+      reviewed_at: "2026-05-07"
+      notes: "Initial MVP override rule for high-risk populations."
+    tests:
+      - name: pregnant_ready_to_eat_uncertain
+        input:
+          scenario: special_population
+          target_population: pregnant
+          food_category: ready_to_eat_food
+          uncertainty_or_abnormality: true
+        expected:
+          matched: true
+          risk_level: 4

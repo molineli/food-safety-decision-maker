@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: food-safety-decision-api
+Version: 0.1.0
+Summary: Backend API and rule engine for the food safety decision maker.
+Requires-Python: >=3.11
+Requires-Dist: pydantic<3,>=2.7
+Requires-Dist: PyYAML<7,>=6.0
+Provides-Extra: dev
+Requires-Dist: pytest<9,>=8.0; extra == "dev"

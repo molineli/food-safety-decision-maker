@@ -1,0 +1,48 @@
+rules:
+  - id: refrigerated_cooked_meat_over_3_days
+    version: "1.0.0"
+    status: active
+    review_status: reviewed
+    scenario: cold_storage
+    priority: 70
+    conditions:
+      all:
+        - field: food_category
+          operator: equals
+          value: cooked_meat
+        - field: storage_condition
+          operator: equals
+          value: refrigerated
+        - field: duration_days
+          operator: greater_than
+          value: 3
+    decision:
+      risk_level: 3
+      risk_label: "不建议食用"
+      decision: "熟肉冷藏时间超过建议期限时，不建议继续食用。"
+      suggestions:
+        - "不要只依赖气味、颜色来判断。"
+        - "后续熟肉应尽快冷藏并标注日期。"
+    reason:
+      code: refrigerated_cooked_meat_storage_limit
+      message: "熟肉冷藏保存也有时间限制，超过期限后风险增加。"
+    evidence:
+      - source_id: evidence_refrigerated_leftovers
+        title: "Refrigerated leftovers storage guidance"
+        source_type: guidance
+        summary: "Cooked meat and leftovers have limited refrigerated storage time."
+        url: null
+    review:
+      reviewer: initial_rules_author
+      reviewed_at: "2026-05-07"
+      notes: "Initial MVP example rule for refrigerated cooked meat."
+    tests:
+      - name: cooked_chicken_refrigerated_4_days
+        input:
+          scenario: cold_storage
+          food_category: cooked_meat
+          storage_condition: refrigerated
+          duration_days: 4
+        expected:
+          matched: true
+          risk_level: 3

@@ -327,9 +327,8 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 | 0          | 可以食用              | 已知条件下风险较低                     |
 | 1          | 建议尽快食用          | 当前风险较低，但不宜继续存放           |
 | 2          | 谨慎食用              | 信息不足或存在轻度风险                 |
-| 3          | 不建议食用            | 已触发明确风险规则                     |
-| 4          | 立即丢弃/不要食用     | 高风险，如胀袋、霉变、长时间室温放置   |
-| 5          | 建议就医/咨询专业人员 | 已食用且出现严重症状，或特殊人群高风险 |
+| 3          | 立即丢弃/不要食用     | 高风险，如胀袋、霉变、长时间室温放置   |
+| 4          | 建议就医/咨询专业人员 | 已食用且出现严重症状，或特殊人群高风险 |
 
 ### 1.3 定义结构化输入模型
 
@@ -362,7 +361,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 {
   "decision_id": "dec_20260506_0001",
   "scenario_type": "leftover_food",
-  "risk_level": 4,
+  "risk_level": 3,
   "risk_label": "立即丢弃/不要食用",
   "decision": "discard",
   "confidence": "medium",

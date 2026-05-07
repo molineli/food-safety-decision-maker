@@ -1,0 +1,48 @@
+rules:
+  - id: package_bulging_canned_or_vacuum
+    version: "1.0.0"
+    status: active
+    review_status: reviewed
+    scenario: package_abnormality
+    priority: 100
+    conditions:
+      all:
+        - field: food_category
+          operator: in
+          value:
+            - canned_or_vacuum_food
+        - field: package_state
+          operator: in
+          value:
+            - bulging
+            - leaking
+            - broken_seal
+    decision:
+      risk_level: 4
+      risk_label: "立即丢弃 / 不要食用"
+      decision: "罐头或真空包装出现胀袋、漏液或密封破损时，不要食用。"
+      suggestions:
+        - "不要品尝内容物。"
+        - "保留包装信息用于后续反馈或咨询商家。"
+    reason:
+      code: abnormal_sealed_package
+      message: "密封包装异常可能提示污染、腐败或包装失效。"
+    evidence:
+      - source_id: evidence_sealed_package_abnormality
+        title: "Sealed package abnormality guidance"
+        source_type: guidance
+        summary: "Bulging, leaking, or broken sealed packages are high-risk warning signs."
+        url: null
+    review:
+      reviewer: initial_rules_author
+      reviewed_at: "2026-05-07"
+      notes: "Initial MVP hard rule for abnormal sealed packages."
+    tests:
+      - name: vacuum_food_bulging
+        input:
+          scenario: package_abnormality
+          food_category: canned_or_vacuum_food
+          package_state: bulging
+        expected:
+          matched: true
+          risk_level: 4
